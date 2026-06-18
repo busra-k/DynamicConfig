@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DynamicConfig.AdminWeb/DynamicConfig.AdminWeb.csproj" />
+    <Project Path="src/DynamicConfig.Core/DynamicConfig.Core.csproj" />
+    <Project Path="src/DynamicConfig.SampleApi/DynamicConfig.SampleApi.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DynamicConfig.Core.Tests/DynamicConfig.Core.Tests.csproj" />
+  </Folder>
+</Solution>

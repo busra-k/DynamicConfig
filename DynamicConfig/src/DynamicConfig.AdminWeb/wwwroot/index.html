@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Configuration Admin</title>
+    <link rel="stylesheet" href="styles.css?v=4">
+</head>
+<body>
+    <main class="container" id="main-content">
+        <header>
+            <h1>Dynamic Configuration Admin</h1>
+            <p>Konfigürasyon kayıtlarını yönetin.</p>
+        </header>
+
+        <section class="card">
+            <div class="toolbar">
+                <h2>Kayıtlar</h2>
+                <div class="toolbar-actions">
+                    <input id="filter-input" type="search" placeholder="İsme göre filtrele">
+                    <button type="button" id="open-create-button">Yeni Kayıt</button>
+                </div>
+            </div>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th><button type="button" class="sort-button" data-sort="id">Id <span class="sort-icon"></span></button></th>
+                            <th><button type="button" class="sort-button" data-sort="name">Name <span class="sort-icon"></span></button></th>
+                            <th><button type="button" class="sort-button" data-sort="type">Type <span class="sort-icon"></span></button></th>
+                            <th><button type="button" class="sort-button" data-sort="value">Value <span class="sort-icon"></span></button></th>
+                            <th><button type="button" class="sort-button" data-sort="isActive">IsActive <span class="sort-icon"></span></button></th>
+                            <th><button type="button" class="sort-button" data-sort="applicationName">ApplicationName <span class="sort-icon"></span></button></th>
+                            <th><button type="button" class="sort-button" data-sort="updatedAt">UpdatedAt <span class="sort-icon"></span></button></th>
+                            <th>İşlem</th>
+                        </tr>
+                    </thead>
+                    <tbody id="items-body"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <div id="form-modal" class="modal" aria-hidden="true">
+        <div class="modal-backdrop" data-close-modal></div>
+        <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <div class="modal-top">
+                <h2 id="modal-title">Yeni Kayıt</h2>
+                <button type="button" class="modal-close" data-close-modal aria-label="Kapat">&times;</button>
+            </div>
+            <form id="config-form">
+                <input type="hidden" id="item-id">
+                <div class="form-grid">
+                    <label>
+                        Name <span class="required">*</span>
+                        <input id="name" required maxlength="255">
+                    </label>
+                    <label>
+                        Type <span class="required">*</span>
+                        <select id="type" required>
+                            <option value="string">string</option>
+                            <option value="int">int</option>
+                            <option value="double">double</option>
+                            <option value="bool">bool</option>
+                        </select>
+                    </label>
+                    <label class="full-width">
+                        Value <span class="required">*</span>
+                        <input id="value" required>
+                    </label>
+                    <label>
+                        ApplicationName <span class="required">*</span>
+                        <input id="applicationName" required maxlength="100" placeholder="SERVICE-A">
+                    </label>
+                    <label class="checkbox">
+                        <input type="checkbox" id="isActive" checked>
+                        IsActive
+                    </label>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="secondary" data-close-modal>İptal</button>
+                    <button type="submit" id="save-button" disabled>Kaydet</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="app.js?v=4"></script>
+</body>
+</html>

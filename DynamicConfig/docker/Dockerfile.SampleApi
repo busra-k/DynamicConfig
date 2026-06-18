@@ -1,0 +1,19 @@
+FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+WORKDIR /src
+
+COPY DynamicConfig.slnx ./
+COPY src/DynamicConfig.Core/DynamicConfig.Core.csproj src/DynamicConfig.Core/
+COPY src/DynamicConfig.SampleApi/DynamicConfig.SampleApi.csproj src/DynamicConfig.SampleApi/
+
+RUN dotnet restore src/DynamicConfig.SampleApi/DynamicConfig.SampleApi.csproj
+
+COPY src/DynamicConfig.Core/ src/DynamicConfig.Core/
+COPY src/DynamicConfig.SampleApi/ src/DynamicConfig.SampleApi/
+
+RUN dotnet publish src/DynamicConfig.SampleApi/DynamicConfig.SampleApi.csproj -c Release -o /app/publish /p:UseAppHost=false
+
+FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS final
+WORKDIR /app
+COPY --from=build /app/publish .
+EXPOSE 8081
+ENTRYPOINT ["dotnet", "DynamicConfig.SampleApi.dll"]

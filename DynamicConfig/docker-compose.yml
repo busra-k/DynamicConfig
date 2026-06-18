@@ -1,0 +1,50 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: dynamicconfig-postgres
+    environment:
+      POSTGRES_DB: dynamicconfig
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d dynamicconfig"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  adminweb:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.AdminWeb
+    container_name: dynamicconfig-adminweb
+    environment:
+      ConnectionStrings__Default: Host=postgres;Port=5432;Database=dynamicconfig;Username=postgres;Password=postgres
+      ASPNETCORE_URLS: http://+:8080
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  sampleapi:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.SampleApi
+    container_name: dynamicconfig-sampleapi
+    environment:
+      ServiceName: SERVICE-A
+      ConnectionStrings__Default: Host=postgres;Port=5432;Database=dynamicconfig;Username=postgres;Password=postgres
+      RefreshTimerIntervalInMs: 5000
+      ASPNETCORE_URLS: http://+:8081
+    ports:
+      - "8081:8081"
+    depends_on:
+      adminweb:
+        condition: service_started
+
+volumes:
+  postgres_data:
